@@ -1,75 +1,42 @@
-# ==========================================
-# PROTOCOLO NEXUS - GITIGNORE MASTER
-# ==========================================
-
 # Dependencies
 /node_modules
 /.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+.pnp.js
+.yarn/install-state.gz
+
+# Testing
+/coverage
 
 # Next.js
 /.next/
 /out/
+
+# Production
 /build
 
-# Testing & Coverage
-/coverage
-
-# Environment Variables & Secrets (CRÍTICO)
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env*.local
-!.env.example
-*.key
+# Misc
+.DS_Store
 *.pem
-*.p12
-*.pfx
-secrets/
-.secrets
-auth_token*
 
-# Prisma & Database
-/prisma/migrations-lock.toml
-/prisma/*.db
-/prisma/*.db-journal
-/prisma/generated-client/
-*.sqlite
-*.sqlite-journal
-*.sql
-*.dump
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env*.local
+.env
 
 # Vercel
 .vercel
 
-# TypeScript & Build Info
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
 
-# Debug & Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-logs/
-*.log
+# Prisma (si no usas DB en este proyecto)
+# /prisma/migrations/
 
-# OS & IDE Files (Windows/Mac/VS Code)
-.DS_Store
-Thumbs.db
+# IDE
 .vscode/
-!.vscode/extensions.json
 .idea/
-*.sublime-project
-*.sublime-workspace
-
-# Misc
-.cache/
-.eslintcache

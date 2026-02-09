@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
@@ -70,6 +71,7 @@ model Patient {
   appointments      Appointment[]
   metrics           NormalizedMetric[]
   alerts            MedicalAlert[]
+  documents         MedicalDocument[]
 
   @@map("patients")
 }
@@ -148,13 +150,14 @@ model NormalizedMetric {
   value       Float
   unit        String
   timestamp   DateTime
-  source      String     @default("MANUAL") 
+  source      String     @default("MANUAL")
+  confidence  Float      @default(1.0)
   
   // Campo CRÍTICO: Metadata JSON
   // Aquí guardaremos los detalles que no caben en un simple número
   // Ej: Para buceo: {"gas_mix": "Nitrox", "surface_interval": 120}
   // Ej: Para GPS: {"lat": 19.432, "lng": -99.133, "accuracy": 5}
-  metadata    Json?      
+  metadata    Json?
 
   patient     Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
 

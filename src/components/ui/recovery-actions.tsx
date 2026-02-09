@@ -1,65 +1,44 @@
-/**
- * Recovery Actions Component
- * 
- * Displays action buttons for error recovery with consistent styling.
- */
-
 'use client';
 
-import { ReactNode } from 'react';
+import React from 'react';
+import { Loader2 } from 'lucide-react';
 
-interface RecoveryAction {
-    label: string;
-    icon?: ReactNode;
-    onClick?: () => void;
-    primary?: boolean;
-    variant?: 'primary' | 'secondary' | 'ghost';
-    disabled?: boolean;
+interface Action {
+  label: string;
+  variant: 'primary' | 'secondary' | 'danger';
+  icon?: React.ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
 }
 
 interface RecoveryActionsProps {
-    actions: RecoveryAction[];
-    className?: string;
+  actions: Action[];
 }
 
-export default function RecoveryActions({ actions, className = '' }: RecoveryActionsProps) {
-    const getButtonStyles = (action: RecoveryAction): string => {
-        const baseStyles = 'flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed';
+const buttonStyles = {
+  primary: 'bg-blue-600 text-white hover:bg-blue-700',
+  secondary: 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50',
+  danger: 'bg-red-600 text-white hover:bg-red-700',
+};
 
-        if (action.primary || action.variant === 'primary') {
-            return `${baseStyles} bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:opacity-90 shadow-lg hover:shadow-xl`;
-        }
-
-        if (action.variant === 'secondary') {
-            return `${baseStyles} bg-white text-gray-700 border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50`;
-        }
-
-        if (action.variant === 'ghost') {
-            return `${baseStyles} bg-transparent text-gray-600 hover:bg-gray-100`;
-        }
-
-        // Default
-        return `${baseStyles} bg-gray-100 text-gray-700 hover:bg-gray-200`;
-    };
-
-    return (
-        <div className={`flex flex-col sm:flex-row gap-3 ${className}`}>
-            {actions.map((action, index) => (
-                <button
-                    key={index}
-                    onClick={action.onClick}
-                    disabled={action.disabled}
-                    className={getButtonStyles(action)}
-                    type="button"
-                >
-                    {action.icon && (
-                        <span className="flex-shrink-0">
-                            {action.icon}
-                        </span>
-                    )}
-                    <span>{action.label}</span>
-                </button>
-            ))}
-        </div>
-    );
+export default function RecoveryActions({ actions }: RecoveryActionsProps) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {actions.map((action, index) => (
+        <button
+          key={index}
+          onClick={action.onClick}
+          disabled={action.disabled}
+          className={`
+            inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold
+            transition-all active:scale-95 disabled:opacity-50 disabled:active:scale-100
+            ${buttonStyles[action.variant]}
+          `}
+        >
+          {action.icon}
+          {action.label}
+        </button>
+      ))}
+    </div>
+  );
 }
